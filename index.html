@@ -875,8 +875,13 @@
         </div>
 
         <div class="form-field">
-          <label for="guest-count" data-i18n="labelGuests">Nombre de voyageurs *</label>
-          <input type="number" id="guest-count" name="guests" min="1" max="12" value="2" required>
+          <span id="label-guests" class="field-label" data-i18n="labelGuests">Nombre de voyageurs *</span>
+          <input type="hidden" id="guest-count" name="guests" value="2">
+          <div class="guest-choice-group" role="radiogroup" aria-labelledby="label-guests">
+            <button type="button" class="guest-choice-btn" role="radio" aria-checked="false" data-guests="1" data-i18n="guestOpt1">1 personne</button>
+            <button type="button" class="guest-choice-btn is-active" role="radio" aria-checked="true" data-guests="2" data-i18n="guestOpt2">2 personnes</button>
+            <button type="button" class="guest-choice-btn" role="radio" aria-checked="false" data-guests="3" data-i18n="guestOpt3">3 personnes</button>
+          </div>
         </div>
 
         <div class="form-field">

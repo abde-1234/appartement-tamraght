@@ -116,6 +116,9 @@ const TRANSLATIONS = {
     labelCheckin: "Date d'arrivée *",
     labelCheckout: 'Date de départ *',
     labelGuests: 'Nombre de voyageurs *',
+    guestOpt1: '1 personne',
+    guestOpt2: '2 personnes',
+    guestOpt3: '3 personnes',
     labelMessage: 'Message facultatif',
     phMessage: 'Précisions sur votre arrivée ou vos questions...',
     formDisclaimer: 'Cette demande prépare un message WhatsApp sans engagement et ne constitue pas une confirmation automatique de disponibilité ou de tarif.',
@@ -126,7 +129,7 @@ const TRANSLATIONS = {
     modalDirectCall: 'Ou appeler directement : 06 64 07 79 08',
     errMissingFields: 'Veuillez renseigner votre nom complet, vos dates et le nombre de voyageurs.',
     errInvalidDates: 'La date de départ doit être postérieure à la date d’arrivée.',
-    errInvalidGuests: 'Veuillez indiquer un nombre de voyageurs valide (entre 1 et 12).',
+    errInvalidGuests: 'Veuillez choisir entre 1, 2 ou 3 voyageurs.',
     errNoWhatsappConfigured: "Aucun numéro WhatsApp n'est encore configuré pour cet hébergement. L'envoi direct est désactivé ; vous pouvez copier votre message préparé ci-dessous.",
     waOpenedSuccess: 'Votre message est prêt et WhatsApp a été ouvert dans un nouvel onglet.',
     videoModalTitle: 'Visite vidéo – Accès côte & Taghazout Bay',
@@ -243,6 +246,9 @@ const TRANSLATIONS = {
     labelCheckin: 'تاريخ الوصول *',
     labelCheckout: 'تاريخ المغادرة *',
     labelGuests: 'عدد المسافرين *',
+    guestOpt1: 'شخص واحد',
+    guestOpt2: 'شخصان',
+    guestOpt3: '3 أشخاص',
     labelMessage: 'رسالة اختيارية',
     phMessage: 'تفاصيل حول وقت الوصول أو أي استفسار...',
     formDisclaimer: 'يقوم هذا الطلب بتجهيز رسالة واتساب فقط ولا يمثل تأكيداً تلقائياً للتوفر أو الأسعار.',
@@ -253,7 +259,7 @@ const TRANSLATIONS = {
     modalDirectCall: 'أو الاتصال مباشرة: 06 64 07 79 08',
     errMissingFields: 'يرجى إدخال الاسم الكامل وتواريخ الإقامة وعدد المسافرين.',
     errInvalidDates: 'يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول.',
-    errInvalidGuests: 'يرجى إدخال عدد مسافرين صحيح (بين 1 و 12).',
+    errInvalidGuests: 'يرجى اختيار 1 أو 2 أو 3 مسافرين.',
     errNoWhatsappConfigured: 'لم يتم إعداد رقم واتساب للمالك بعد. تم إيقاف الإرسال المباشر؛ يمكنك نسخ الرسالة الجاهزة أدناه.',
     waOpenedSuccess: 'رسالتك جاهزة وتم فتح واتساب في نافذة جديدة.',
     videoModalTitle: 'جولة فيديو – الساحل وتغازوت باي',
@@ -613,6 +619,20 @@ function initBookingForm() {
   const copyBtn = document.getElementById('copy-msg-btn');
   const checkinInput = document.getElementById('checkin-date');
   const checkoutInput = document.getElementById('checkout-date');
+  const guestCountInput = document.getElementById('guest-count');
+  const guestChoiceBtns = document.querySelectorAll('.guest-choice-btn');
+
+  guestChoiceBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const value = btn.dataset.guests || '2';
+      if (guestCountInput) guestCountInput.value = value;
+      guestChoiceBtns.forEach((other) => {
+        const active = other === btn;
+        other.classList.toggle('is-active', active);
+        other.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+    });
+  });
 
   const todayISO = new Date().toISOString().split('T')[0];
   if (checkinInput) checkinInput.min = todayISO;
@@ -683,7 +703,7 @@ function initBookingForm() {
       return;
     }
 
-    if (Number.isNaN(guests) || guests < 1 || guests > 12) {
+    if (Number.isNaN(guests) || guests < 1 || guests > 3) {
       showFeedback(t('errInvalidGuests'), 'error');
       return;
     }
